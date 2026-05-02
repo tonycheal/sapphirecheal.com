@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Sapphire Cheal — design options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  /* Header strip ------------------------------------------------------ */
+  .strip {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(20, 20, 20, 0.92);
+    backdrop-filter: saturate(140%) blur(8px);
+    -webkit-backdrop-filter: saturate(140%) blur(8px);
+    color: #ddd;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+  }
+  .strip .label { text-transform: uppercase; color: #888; }
+  .strip .switch { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .strip button {
+    border: none;
+    background: transparent;
+    color: #aaa;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .strip button:hover { color: #fff; }
+  .strip button.active { background: #fff; color: #1a1a1a; }
+
+  /* Shared page wrapper ----------------------------------------------- */
+  .page {
+    min-height: 100vh;
+    padding: 96px 24px 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stage { width: 100%; }
+
+  /* Footer note ------------------------------------------------------- */
+  .note {
+    position: fixed;
+    bottom: 12px;
+    left: 0; right: 0;
+    text-align: center;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    color: #999;
+    pointer-events: none;
+  }
+
+  /* Notebook-only sections hidden by default -------------------------- */
+  .nb-only { display: none; }
+
+  /* ─── VARIANT 1: EDITORIAL ─────────────────────────────────────── */
+  body.editorial { background: #f5f2ec; color: #1a1a1a; font-family: 'EB Garamond', Georgia, serif; }
+  body.editorial .stage { max-width: 30rem; text-align: center; }
+  body.editorial .name {
+    font-size: clamp(3rem, 8vw, 5.2rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  body.editorial .tagline {
+    font-style: italic;
+    color: #6b6b6b;
+    font-size: 1.05rem;
+    margin-bottom: 3rem;
+  }
+  body.editorial .links { display: flex; flex-direction: column; gap: 0.9rem; }
+  body.editorial .links a {
+    color: #1a1a1a;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #cfc8be;
+    transition: border-color 0.2s;
+    display: block;
+  }
+  body.editorial .links a:hover { border-bottom-color: #1a1a1a; }
+  body.editorial .meta { display: none; }
+
+  /* ─── VARIANT 2: STUDIO ────────────────────────────────────────── */
+  body.studio { background: #fbf8f3; color: #1a1a1a; font-family: 'Inter', system-ui, sans-serif; }
+  body.studio .stage { max-width: 28rem; }
+  body.studio .name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  body.studio .tagline {
+    font-size: 0.78rem;
+    color: #888;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2.4rem;
+  }
+  body.studio .links { display: flex; flex-direction: column; gap: 0.55rem; }
+  body.studio .links a {
+    color: #1a1a1a;
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 0.95rem 1.2rem;
+    border: 1px solid #d8d4cb;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color 0.18s, background 0.18s, transform 0.18s;
+  }
+  body.studio .links a:hover { border-color: #1a1a1a; background: #fff; transform: translateY(-1px); }
+  body.studio .meta { color: #aaa; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+
+  /* ─── VARIANT 3: MONO ──────────────────────────────────────────── */
+  body.mono { background: #ece8de; color: #1a1a1a; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  body.mono .stage { max-width: 30rem; }
+  body.mono .name {
+    font-size: clamp(1.8rem, 4.5vw, 2.4rem);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  body.mono .name::before { content: '## '; color: #a09988; }
+  body.mono .tagline {
+    font-size: 0.88rem;
+    color: #5e5848;
+    margin-bottom: 2rem;
+  }
+  body.mono .tagline::before { content: '// '; color: #a09988; }
+  body.mono .links { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem; }
+  body.mono .links a {
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: opacity 0.18s;
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+  body.mono .links a::before { content: '- '; color: #a09988; }
+  body.mono .links a:hover { opacity: 0.55; }
+  body.mono .meta { color: #8a8472; font-size: 0.78rem; }
+  body.mono .meta::before { content: '// '; }
+
+  /* ─── VARIANT 4: NOTEBOOK ──────────────────────────────────────── */
+  body.notebook {
+    background: #f5ede0;
+    color: #2a241e;
+    font-family: 'EB Garamond', Georgia, serif;
+  }
+  body.notebook .page { align-items: flex-start; padding-top: 110px; }
+  body.notebook .stage { max-width: 38rem; }
+  body.notebook .nb-only { display: block; }
+
+  body.notebook .name {
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  body.notebook .tagline {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: #6e2922;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 2.4rem;
+  }
+  body.notebook .intro {
+    font-style: italic;
+    font-size: 1.18rem;
+    line-height: 1.6;
+    color: #3a342c;
+    max-width: 32rem;
+    margin-bottom: 3.2rem;
+  }
+  body.notebook .ornament {
+    text-align: center;
+    color: #b59f7c;
+    margin: 3rem 0;
+    font-size: 1.1rem;
+    user-select: none;
+  }
+  body.notebook .section { margin-bottom: 3rem; }
+  body.notebook .section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #6e2922;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid #d9c7a8;
+  }
+  body.notebook .entries { list-style: none; display: flex; flex-direction: column; gap: 1.6rem; }
+  body.notebook .entries a {
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.3rem;
+  }
+  body.notebook .entry-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  body.notebook .entries a:hover .entry-title { border-bottom-color: #6e2922; }
+  body.notebook .entry-date {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    color: #8a7a5e;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  body.notebook .entry-excerpt {
+    font-size: 0.95rem;
+    color: #5a5044;
+    line-height: 1.55;
+    font-style: italic;
+  }
+  body.notebook .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem;
+  }
+  body.notebook figure {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  body.notebook .thumb {
+    aspect-ratio: 4 / 5;
+    border-radius: 2px;
+    box-shadow: 0 1px 0 rgba(110, 41, 34, 0.06);
+  }
+  body.notebook .thumb.t1 { background: linear-gradient(140deg, #d4b69a 0%, #a07355 100%); }
+  body.notebook .thumb.t2 { background: linear-gradient(140deg, #a8b39a 0%, #5e6e57 100%); }
+  body.notebook .thumb.t3 { background: linear-gradient(140deg, #c79c8b 0%, #8a4f48 100%); }
+  body.notebook .thumb.t4 { background: linear-gradient(140deg, #b8a9c1 0%, #6f5d80 100%); }
+  body.notebook figcaption {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    color: #8a7a5e;
+    letter-spacing: 0.06em;
+    font-style: normal;
+  }
+  body.notebook .links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  body.notebook .links a {
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #e3d6bb;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  body.notebook .links a:hover { color: #6e2922; border-bottom-color: #6e2922; }
+  body.notebook .links .label { font-size: 1rem; }
+  body.notebook .links .meta { font-family: 'Inter', sans-serif; font-size: 0.78rem; color: #8a7a5e; }
+
+  /* ─── VARIANT 5: STARDEW (✿) ───────────────────────────────────── */
+  body.stardew {
+    background: #fde8a8;
+    color: #4a3320;
+    font-family: 'Pixelify Sans', ui-monospace, monospace;
+    image-rendering: pixelated;
+  }
+  body.stardew .stage {
+    max-width: 26rem;
+    background: #fff5d4;
+    padding: 28px 24px;
+    text-align: center;
+    border: 4px solid #8b5a2b;
+    box-shadow:
+      inset 0 0 0 2px #fff5d4,
+      inset 0 0 0 4px #c89055,
+      6px 6px 0 #5a3a1f;
+  }
+  body.stardew .name {
+    font-size: clamp(1.8rem, 5vw, 2.2rem);
+    color: #5a3a1f;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  body.stardew .tagline {
+    font-size: 1rem;
+    color: #6e4a2b;
+    font-weight: 500;
+    margin-bottom: 22px;
+  }
+  body.stardew .links { display: flex; flex-direction: column; gap: 10px; }
+  body.stardew .links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: #fde8a8;
+    border: 3px solid #8b5a2b;
+    color: #4a3320;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: transform 0.08s, box-shadow 0.08s, background 0.08s;
+    position: relative;
+  }
+  body.stardew .links a:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 #5a3a1f;
+    background: #fff0c0;
+  }
+  body.stardew .meta {
+    font-size: 0.85rem;
+    color: #8b5a2b;
+    font-weight: 400;
+  }
+
+  /* Stardew button styled quieter so it looks decorative */
+  .strip button[data-variant="stardew"] {
+    opacity: 0.55;
+    font-size: 1rem;
+    padding: 4px 10px;
+    letter-spacing: 0;
+  }
+  .strip button[data-variant="stardew"]:hover { opacity: 1; }
+  .strip button[data-variant="stardew"].active { opacity: 1; }
+
+  /* Junimos (only visible in stardew variant) ------------------------- */
+  .junimo {
+    display: none;
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+    z-index: 10;
+  }
+  body.stardew .junimo { display: block; }
+  .junimo .shadow {
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    width: 70%;
+    height: 5px;
+    background: rgba(0, 0, 0, 0.18);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    filter: blur(1px);
+  }
+  .junimo svg {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    animation: junimo-hop 0.55s steps(1) infinite alternate;
+  }
+  .junimo.j1 { bottom: 28px; color: #5fb84a; animation: junimo-walk 16s linear infinite; }
+  .junimo.j2 { bottom: 64px; color: #cc4a4a; animation: junimo-walk 22s linear infinite; animation-delay: -8s; }
+  .junimo.j3 { bottom: 40px; color: #4a8acc; animation: junimo-walk 19s linear infinite; animation-delay: -4s; }
+  .junimo.j2 svg { animation-duration: 0.65s; }
+  .junimo.j3 svg { animation-duration: 0.45s; animation-delay: -0.2s; }
+  @keyframes junimo-walk {
+    0%   { left: -50px; }
+    100% { left: calc(100vw + 50px); }
+  }
+  @keyframes junimo-hop {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(-5px); }
+  }
+
+  /* small viewports --------------------------------------------------- */
+  @media (max-width: 520px) {
+    .strip { flex-direction: column; gap: 6px; padding: 8px 12px; }
+    .strip .label { display: none; }
+    .strip button { padding: 5px 10px; font-size: 0.7rem; }
+    .page { padding-top: 96px; }
+    body.notebook .grid { grid-template-columns: 1fr; }
+    body.notebook .entries a { flex-direction: column; gap: 0.2rem; align-items: flex-start; }
+  }
+</style>
+</head>
+<body class="editorial">
+
+<div class="strip">
+  <span class="label">Design options · sapphirecheal.com</span>
+  <div class="switch">
+    <button data-variant="editorial" class="active">Editorial</button>
+    <button data-variant="studio">Studio</button>
+    <button data-variant="mono">Mono</button>
+    <button data-variant="notebook">Notebook</button>
+    <button data-variant="stardew" title="">✿</button>
+  </div>
+</div>
+
+<main class="page">
+  <div class="stage">
+    <h1 class="name">Sapphire Cheal</h1>
+    <p class="tagline">Photographer · Melbourn, Cambridgeshire</p>
+
+    <p class="intro nb-only">
+      Hello — I'm Sapphire. A photographer drawn to the surreal, the staged, the painterly.
+      This is a slow corner of the internet for photographs, half-finished thoughts,
+      and the occasional list of things I'm currently looking at.
+    </p>
+
+    <div class="ornament nb-only" aria-hidden="true">❦</div>
+
+    <section class="section nb-only">
+      <h2 class="section-title">Notes</h2>
+      <ul class="entries">
+        <li>
+          <a href="#">
+            <span class="entry-title">On staging the impossible</span>
+            <span class="entry-date">Apr 2026</span>
+          </a>
+          <p class="entry-excerpt">A few thoughts on building a photograph from the props outwards.</p>
+        </li>
+        <li>
+          <a href="#">
+            <span class="entry-title">Tim Walker, again</span>
+            <span class="entry-date">Mar 2026</span>
+          </a>
+          <p class="entry-excerpt">Why I keep returning to the same monograph.</p>
+        </li>
+        <li>
+          <a href="#">
+            <span class="entry-title">Currently looking at</span>
+            <span class="entry-date">Feb 2026</span>
+          </a>
+          <p class="entry-excerpt">Books, photographs, films, places — a running list.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section nb-only">
+      <h2 class="section-title">Photographs</h2>
+      <div class="grid">
+        <figure><div class="thumb t1"></div><figcaption>Untitled · 2026</figcaption></figure>
+        <figure><div class="thumb t2"></div><figcaption>Studio test · 2025</figcaption></figure>
+        <figure><div class="thumb t3"></div><figcaption>September light · 2025</figcaption></figure>
+        <figure><div class="thumb t4"></div><figcaption>From the cutting room · 2025</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section nb-only">
+      <h2 class="section-title">Elsewhere</h2>
+      <nav class="links">
+        <a href="https://instagram.com/sapphirechealphoto">
+          <span class="label">Photography</span>
+          <span class="meta">@sapphirechealphoto</span>
+        </a>
+        <a href="https://instagram.com/sapphirecheal_">
+          <span class="label">Personal</span>
+          <span class="meta">@sapphirecheal_</span>
+        </a>
+        <a href="mailto:hello@sapphirecheal.com">
+          <span class="label">Email</span>
+          <span class="meta">hello@sapphirecheal.com</span>
+        </a>
+      </nav>
+    </section>
+
+    <nav class="links non-nb">
+      <a href="https://instagram.com/sapphirechealphoto">
+        <span class="label">Photography</span>
+        <span class="meta">@sapphirechealphoto</span>
+      </a>
+      <a href="https://instagram.com/sapphirecheal_">
+        <span class="label">Personal</span>
+        <span class="meta">@sapphirecheal_</span>
+      </a>
+      <a href="mailto:hello@sapphirecheal.com">
+        <span class="label">Email</span>
+        <span class="meta">hello@sapphirecheal.com</span>
+      </a>
+    </nav>
+  </div>
+</main>
+
+<div class="note">design exploration · placeholder content</div>
+
+<!-- Junimos (only visible in stardew variant) -->
+<div class="junimo j1" aria-hidden="true">
+  <div class="shadow"></div>
+  <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <rect x="4" y="4" width="8" height="8" fill="currentColor"/>
+    <rect x="3" y="5" width="1" height="6" fill="currentColor"/>
+    <rect x="12" y="5" width="1" height="6" fill="currentColor"/>
+    <rect x="5" y="3" width="6" height="1" fill="currentColor"/>
+    <rect x="7" y="2" width="2" height="1" fill="currentColor"/>
+    <rect x="4" y="11" width="8" height="1" fill="rgba(0,0,0,0.18)"/>
+    <rect x="5" y="7" width="2" height="2" fill="#1a1a1a"/>
+    <rect x="9" y="7" width="2" height="2" fill="#1a1a1a"/>
+    <rect x="6" y="7" width="1" height="1" fill="#fff"/>
+    <rect x="10" y="7" width="1" height="1" fill="#fff"/>
+  </svg>
+</div>
+<div class="junimo j2" aria-hidden="true">
+  <div class="shadow"></div>
+  <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <rect x="4" y="4" width="8" height="8" fill="currentColor"/>
+    <rect x="3" y="5" width="1" height="6" fill="currentColor"/>
+    <rect x="12" y="5" width="1" height="6" fill="currentColor"/>
+    <rect x="5" y="3" width="6" height="1" fill="currentColor"/>
+    <rect x="7" y="2" width="2" height="1" fill="currentColor"/>
+    <rect x="4" y="11" width="8" height="1" fill="rgba(0,0,0,0.18)"/>
+    <rect x="5" y="7" width="2" height="2" fill="#1a1a1a"/>
+    <rect x="9" y="7" width="2" height="2" fill="#1a1a1a"/>
+    <rect x="6" y="7" width="1" height="1" fill="#fff"/>
+    <rect x="10" y="7" width="1" height="1" fill="#fff"/>
+  </svg>
+</div>
+<div class="junimo j3" aria-hidden="true">
+  <div class="shadow"></div>
+  <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <rect x="4" y="4" width="8" height="8" fill="currentColor"/>
+    <rect x="3" y="5" width="1" height="6" fill="currentColor"/>
+    <rect x="12" y="5" width="1" height="6" fill="currentColor"/>
+    <rect x="5" y="3" width="6" height="1" fill="currentColor"/>
+    <rect x="7" y="2" width="2" height="1" fill="currentColor"/>
+    <rect x="4" y="11" width="8" height="1" fill="rgba(0,0,0,0.18)"/>
+    <rect x="5" y="7" width="2" height="2" fill="#1a1a1a"/>
+    <rect x="9" y="7" width="2" height="2" fill="#1a1a1a"/>
+    <rect x="6" y="7" width="1" height="1" fill="#fff"/>
+    <rect x="10" y="7" width="1" height="1" fill="#fff"/>
+  </svg>
+</div>
+
+<style>
+  /* hide the redundant non-notebook link block when in notebook mode */
+  body.notebook .non-nb { display: none; }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll('.strip button');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    document.body.className = b.dataset.variant;
+    buttons.forEach(x => x.classList.toggle('active', x === b));
+  }));
+</script>
+
+</body>
+</html>
